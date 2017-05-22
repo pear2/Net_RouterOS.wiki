@@ -157,35 +157,5 @@ $filename = 'backup.auto.rsc';
 $util->filePutContents($filename, file_get_contents($filename));
 ```
 
-# parseValue()
-The Util class has methods not just for converting values from PHP to RouterOS, but also backwards - it can convert a RouterOS value into a PHP value, based on how RouterOS would interpret that value. In particular, consider a line in scripting like
-
-```
-:local variable VALUE
-```
-
-What will happen if you replace ```VALUE``` with something else? Like ```1d00:01:02```? Scripting would recognize that as a value of type "time". Util's static parseValue() method will in turn convert such a value into a DateInterval object. Similarly for arrays and scalar values (though that's probably less interesting).
-
-Keep in mind that only constant values are supported. Expressions will be treated as part of whatever surrounds them (or an unquoted string, if not surrounded).
-
-These conversions can be particularly useful when you're reading out data that RouterOS stores as such data type.
-
-For example:
-```php
-<?php
-use PEAR2\Net\RouterOS;
-
-require_once 'PEAR2/Autoload.php';
-
-$util = new RouterOS\Util(
-    $client = new RouterOS\Client('192.168.88.1', 'admin', 'password')
-);
-
-$util->setMenu('/system resource');
-$uptime = RouterOS\Util::parseValue($util->get(null, 'uptime'));
-
-$now = new DateTime;
-
-//Will output something akin to 'Running since: Sunday, 18 Aug 2013 14:03:01'
-echo 'Running since: ' . $now->sub($uptime)->format(DateTime::COOKIE);
-```
+# getCurrentTime()
+Getting the current time out of the router into a form that can easily be manipulated in PHP, while also being accurate is a surprisingly non trivial process. So to make it easier, Util includes this method, which, as the same suggests, gets the current time from the router, and gives you a DateTime object you can then use in whatever way you'd like.

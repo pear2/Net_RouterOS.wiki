@@ -93,7 +93,7 @@ To keep the names of the classes short, you may also add a "use" statement, so f
 <?php
 use PEAR2\Net\RouterOS;
 
-require_once 'PEAR2_Net_RouterOS-1.0.0b5.phar';
+require_once 'PEAR2_Net_RouterOS-1.0.0b6.phar';
 //Use any PEAR2_Net_RouterOS class from here on
 ```
 
@@ -108,7 +108,7 @@ require_once 'PEAR2/Autoload.php';
 can be replaced with the path to the PHAR file, e.g.
 
 ```php
-require_once 'PEAR2_Net_RouterOS-1.0.0b5.phar';
+require_once 'PEAR2_Net_RouterOS-1.0.0b6.phar';
 ```
 
 and then everything should work the same.
@@ -117,7 +117,7 @@ and then everything should work the same.
 Assuming you have [installed Pyrus](http://pear.php.net/manual/en/installationpyrus.introduction.php), you can install PEAR2_Net_RouterOS from the PEAR2 channel with just
 
 ```sh
-php pyrus.phar install PEAR2_Net_RouterOS-alpha
+php pyrus.phar install PEAR2_Net_RouterOS-beta
 ```
 
 or, if you want to also get the optional dependencies (see above), you can use
@@ -126,7 +126,7 @@ or, if you want to also get the optional dependencies (see above), you can use
 php pyrus.phar install -o PEAR2_Net_RouterOS-alpha
 ```
 
-You might notice that the version number of PEAR2_Net_RouterOS suggests it's a beta, and yet we use "-alpha" in the command above. Well, yes, PEAR2_Net_RouterOS is a beta, but it has a dependency to another package - PEAR2_Net_Transmitter - which is an alpha. To avoid getting errors, you need to use "-alpha" until that package reaches a beta.
+You might notice that the version number of PEAR2_Net_RouterOS suggests it's a beta, and yet we use "-alpha" in the command above. Well, yes, PEAR2_Net_RouterOS is a beta, but it has optional dependencies which are in an alpha state. To avoid getting errors, you need to use "-alpha" until those packages reach beta.
 
 __Note also that this package is a "beta" according to the [PEAR2 version standard](https://wiki.php.net/pear/rfc/pear2_versioning_standard_revision), which essentially means that it works, it's documented, has large code coverage (100% in this case), but future versions of it are still a potential subject to breaking API changes (e.g. the next release could rename methods, add/remove/rename classes, swap arguments, etc.) as long as those changes are still working, documented and covered by tests. In other words, the "beta" does not refer to error prone-ness of this version, but to "how likely is it that your code will break when *upgrading* this package".__
 
@@ -139,22 +139,16 @@ php pyrus.phar install /path/to/downloaded/archive.tgz
 If you haven't installed PEAR_Net_Transmitter previously, Pyrus will install the one at the PEAR2 channel (not the bundled version, although the two are equivalent at the time of this writing).
 
 ### Installation with [PEAR](http://pear.php.net/)
-Like most PEAR2 packages, PEAR2_Net_RouterOS is compatible with the [PEAR installer](http://pear.php.net/manual/en/installation.getting.php). However, you have to first discover the PEAR2 channel with
+Like most PEAR2 packages, PEAR2_Net_RouterOS is compatible with the [PEAR installer](http://pear.php.net/manual/en/installation.getting.php). However, since the "pear2" channel is not its default channel, you need to be more explicit (at least the first time around):
 
 ```sh
-pear channel-discover pear2.php.net
-```
-
-and only then install PEAR2_Net_RouterOS with
-
-```sh
-pear install pear2/PEAR2_Net_RouterOS-alpha
+pear install pear2.php.net/PEAR2_Net_RouterOS-beta
 ```
 
 or
 
 ```sh
-pear install -a pear2/PEAR2_Net_RouterOS-alpha
+pear install -a pear2.php.net/PEAR2_Net_RouterOS-alpha
 ```
 
 to install optional dependencies as well.
@@ -162,19 +156,17 @@ to install optional dependencies as well.
 ### Installation with [Composer](http://getcomposer.org/)
 This package is [available from packagist.org](https://packagist.org/packages/pear2/net_routeros), so all you have to do is to go to your project's directory (where your composer.json is), and run
 ```
-composer require pear2/net_routeros:*@alpha
+composer require pear2/net_routeros:*@beta
 ```
-
-Similarly to the PEAR(2) installer, you need to add ```@alpha``` because the required ```pear2/net_transmitter``` dependency package is an alpha. You can of course replace the "*" with the actual version you want to stay on.
 
 Due to the way composer works, you need to add each optional dependency manually. So for example, if you want to use persistent connections, you'd also need to execute
 ```
-composer require pear2/cache_shm
+composer require pear2/cache_shm:*@alpha
 ```
 
 and if you want to use the API console
 ```
-composer require pear2/console_commandline
+composer require pear2/console_commandline:*@alpha
 composer require pear2/console_color
 ```
 
@@ -222,7 +214,7 @@ To check the second issue, try to run the following test code from a web browser
 <?php
 use PEAR2\Net\RouterOS;
 
-require_once 'PEAR2_Net_RouterOS-1.0.0b5.phar';
+require_once 'PEAR2_Net_RouterOS-1.0.0b6.phar';
 
 try {
     $client = new RouterOS\Client('192.168.88.1', 'admin', 'password');
@@ -235,4 +227,4 @@ try {
 If you don't see "OK", and yet the console works, the most likely issue is the web server's firewall. See [the Notes section above](#notes).
 
 ## Further information
-The [rest of this documentation](../wiki) contains more tutorials and examples on how to use this package. If you have trouble doing a certain thing with the RouterOS API, the best place to ask for help is [MikroTik's forum on scripting](http://forum.mikrotik.com/viewforum.php?f=9). If you believe you've found a bug in this package or miss a certain feature, don't hesitate to [submit an issue](../issues/new) for it.
+The [rest of this documentation](../wiki) contains more tutorials and examples on how to use this package. If you have trouble doing a certain thing with the RouterOS API, the best place to ask for help is [MikroTik's forum on scripting](http://forum.mikrotik.com/viewforum.php?f=9). If you believe you've found a bug in this package or would like to have a certain feature, don't hesitate to [submit an issue](../issues/new) for it.
