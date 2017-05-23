@@ -22,8 +22,9 @@ Other requirements are not a problem in most scenarios. For reference, they are:
 ### Notes
 * The API service in RouterOS is disabled by default in versions prior to 6.0. To enable it, you need to execute
     ```sh
-/ip service set numbers="api" address="" disabled="no"
+    /ip service set numbers="api" address="" disabled="no"
     ```
+
     from a RouterOS terminal. The "address" argument in the command above allows you to limit access to this service only to certain client IP addresses. For security's sake, it's better that you limit connections only to the IP address(es) of the server(s) from which PHP will access RouterOS. An empty value will allow anyone to use the API (as long as they can login).
 
 * Many shared web hosts choose to disable stream_socket_client(), and it's close relative fsockopen() as well. When they don't disable them, they often render them useless by forbidding outgoing connections with the server's firewall. A frequently possible workaround is to use the API service on a different, more popular port, such as 21, 80, 443, or something similar. If even that doesn't work, you need to contact your host. If you're on your own server, and fail to connect, configure your server's firewall so that it enables PHP to make outgoing connections (at least to the ip:port combo of where your router uses the API service). Depending on how you run PHP as:
@@ -62,21 +63,21 @@ Other requirements are not a problem in most scenarios. For reference, they are:
 </table>
     - On Windows, even if you haven't installed a 3rd party firewall program, you certainly have Windows' firewall. One way you can access it (in Windows Vista and later) is by pressing Win+R, then type ```wf.msc``` in the input box, and press OK. Add the appropriate outgoing connection rule from there, or consider disabling it entirely if you use a 3rd party firewall.
     - Many Linux distributions include [SELinux](http://selinuxproject.org/) as a firewall solution. If PHP is running as an Apache module, then you can allow Apache to make outgoing connections with the command:
-
         ```sh
-setsebool -P httpd_can_network_connect 1
+        setsebool -P httpd_can_network_connect 1
         ```
+
         See the SELinux documentation for details.
     - Linux distributions that don't include SELinux typically use [iptables](http://www.netfilter.org/projects/iptables/) instead. It acts similarly to RouterOS' firewall, in that it can (apparently?) enable/disable only based on packet contents, and not based on application. You can enable outgoing connections to port 8728 (from any interface, to any IP) with the command:
-
         ```sh
-iptables -A OUTPUT -p tcp --dport 8728 -j ACCEPT
+        iptables -A OUTPUT -p tcp --dport 8728 -j ACCEPT
         ```
+
         See [iptables' documentation](http://www.netfilter.org/documentation/) for details.
 
 * Many RouterBOARD devices come, by default, with a rule in "/ip firewall filter" that drops any incoming connections to the router, coming from the WAN interface. If your web server is outside the LAN (e.g. a web host, as opposed to your own web server inside your network), you must explicitly whitelist RouterOS' API port or (not recommended) disable that rule entirely. You can whitelist the API port for all interfaces with the following command:
     ```sh
-/ip firewall filter add \
+    /ip firewall filter add \
         place-before=[:pick [find where chain="input"] 0] \
         chain="input" action="accept" \
         protocol="tcp" dst-port=[/ip service get "api" "port"]
