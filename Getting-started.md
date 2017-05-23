@@ -28,39 +28,40 @@ Other requirements are not a problem in most scenarios. For reference, they are:
     from a RouterOS terminal. The "address" argument in the command above allows you to limit access to this service only to certain client IP addresses. For security's sake, it's better that you limit connections only to the IP address(es) of the server(s) from which PHP will access RouterOS. An empty value will allow anyone to use the API (as long as they can login).
 
 * Many shared web hosts choose to disable stream_socket_client(), and it's close relative fsockopen() as well. When they don't disable them, they often render them useless by forbidding outgoing connections with the server's firewall. A frequently possible workaround is to use the API service on a different, more popular port, such as 21, 80, 443, or something similar. If even that doesn't work, you need to contact your host. If you're on your own server, and fail to connect, configure your server's firewall so that it enables PHP to make outgoing connections (at least to the ip:port combo of where your router uses the API service). Depending on how you run PHP as:
-<table>
-    <thead>
-        <tr>
-            <th rowspan="2">PHP running as (SAPI)</th>
-            <th rowspan="2">Executable folder</th>
-            <th colspan="2">Executable file to whitelist</th>
-        </tr>
-        <tr>
-            <th>UNIX</th>
-            <th>Windows</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>Apache module</td>
-            <td>Apache's "bin" folder</td>
-            <td>httpd</td>
-            <td>httpd.exe</td>
-        </tr>
-        <tr>
-            <td>(F)CGI</td>
-            <td>PHP's folder</td>
-            <td>php-cgi</td>
-            <td>php-cgi.exe</td>
-        </tr>
-        <tr>
-            <td>CLI</td>
-            <td>PHP's folder</td>
-            <td>php</td>
-            <td>php.exe</td>
-        </tr>
-    </tbody>
-</table>
+    <table>
+        <thead>
+            <tr>
+                <th rowspan="2">PHP running as (SAPI)</th>
+                <th rowspan="2">Executable folder</th>
+                <th colspan="2">Executable file to whitelist</th>
+            </tr>
+            <tr>
+                <th>UNIX</th>
+                <th>Windows</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Apache module</td>
+                <td>Apache's "bin" folder</td>
+                <td>httpd</td>
+                <td>httpd.exe</td>
+            </tr>
+            <tr>
+                <td>(F)CGI</td>
+                <td>PHP's folder</td>
+                <td>php-cgi</td>
+                <td>php-cgi.exe</td>
+            </tr>
+            <tr>
+                <td>CLI</td>
+                <td>PHP's folder</td>
+                <td>php</td>
+                <td>php.exe</td>
+            </tr>
+        </tbody>
+    </table>
+
     - On Windows, even if you haven't installed a 3rd party firewall program, you certainly have Windows' firewall. One way you can access it (in Windows Vista and later) is by pressing Win+R, then type ```wf.msc``` in the input box, and press OK. Add the appropriate outgoing connection rule from there, or consider disabling it entirely if you use a 3rd party firewall.
     - Many Linux distributions include [SELinux](http://selinuxproject.org/) as a firewall solution. If PHP is running as an Apache module, then you can allow Apache to make outgoing connections with the command:
         ```sh
