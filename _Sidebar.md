@@ -3,7 +3,7 @@
 * [Util basics](/pear2/Net_RouterOS/wiki/Util-basics)
 * [Util extras](/pear2/Net_RouterOS/wiki/Util-extras)
 * [Using queries](/pear2/Net_RouterOS/wiki/Using-queries)
-* [Script composition and parsing](pear2/Net_RouterOS/wiki/Script-composition-and-parsing)
+* [Script composition and parsing](/pear2/Net_RouterOS/wiki/Script-composition-and-parsing)
 * [Manipulating RouterOS data using Client](/pear2/Net_RouterOS/wiki/Manipulating-RouterOS-data-using-Client)
 * [Shortcuts](/pear2/Net_RouterOS/wiki/Shortcuts)
 * [Optional features](/pear2/Net_RouterOS/wiki/Optional-features)
