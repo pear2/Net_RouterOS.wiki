@@ -71,5 +71,28 @@ $now = new DateTime;
 echo 'Running since: ' . $now->sub($uptime)->format(DateTime::COOKIE);
 ```
 
+In addition to supporting "real" variable values, for the sole purpose of convenience, strings in the "M/j/Y H:i:s" and "M/j/Y" formats are converted into DateTime objects. The time zone of the resulting DateTime object can be specified as a second argument, though note that "M/j/Y" formatted strings will always use UTC and use midnight as the time, regardless of that argument.
+
+For example:
+```php
+<?php
+use PEAR2\Net\RouterOS;
+
+require_once 'PEAR2/Autoload.php';
+
+$util = new RouterOS\Util(
+    $client = new RouterOS\Client('192.168.88.1', 'admin', 'password')
+);
+
+$util->setMenu('/certificate');
+$expires = RouterOS\Script::parseValue(
+    $util->get('router.local.crt', 'invalid-after'),
+    $util->getCurrentTime()->getTimezone()
+);
+
+//Will output something akin to 'The certificate for router.local expires on: Sunday, 18 Aug 2013 14:03:01'
+echo 'The certificate for router.local expires on: ' . $expires->format(DateTime::COOKIE);
+```
+
 ## Other parsing methods
 If all the different conversion rules don't quite work for you, but you still want some parts, you can use the Script::parseValueTo\*() family of methods. Each expects the value to be in a certain form, and throws a ParserException if those expectations are not met, giving you greater control and awareness of issues with the input.
