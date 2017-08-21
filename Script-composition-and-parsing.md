@@ -90,8 +90,8 @@ $expires = RouterOS\Script::parseValue(
     $util->getCurrentTime()->getTimezone()
 );
 
-//Will output something akin to 'The router.local certificate expires on: Sunday, 18 Aug 2013 14:03:01'
-echo 'The router.local certificate expires on: ' . $expires->format(DateTime::COOKIE);
+//Will output something akin to 'Router certificate expires on: Sunday, 18 Aug 2013 14:03:01'
+echo 'Router certificate expires on: ' . $expires->format(DateTime::COOKIE);
 ```
 
 ## Other parsing methods
