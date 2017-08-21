@@ -67,7 +67,7 @@ $uptime = RouterOS\Script::parseValue($util->get(null, 'uptime'));
 
 $now = new DateTime;
 
-//Will output something akin to 'Running since: Sunday, 18 Aug 2013 14:03:01'
+//Will output something like 'Running since: Sunday, 18 Aug 2013 14:03:01'
 echo 'Running since: ' . $now->sub($uptime)->format(DateTime::COOKIE);
 ```
 
@@ -90,7 +90,7 @@ $expires = RouterOS\Script::parseValue(
     $util->getCurrentTime()->getTimezone()
 );
 
-//Will output something akin to 'Router certificate expires on: Sunday, 18 Aug 2013 14:03:01'
+//Will output something like 'Router certificate expires on: Sunday, 18 Aug 2013 14:03:01'
 echo 'Router certificate expires on: ' . $expires->format(DateTime::COOKIE);
 ```
 
