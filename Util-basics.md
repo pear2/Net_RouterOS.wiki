@@ -174,7 +174,7 @@ $util->setMenu('/ip arp');
 echo $util->find(
     function ($response) {
         //Matches any item with a comment that starts with two digits
-        return preg_match('/^\d\d/', $response->getArgument('comment'));
+        return preg_match('/^\d\d/', $response->getProperty('comment'));
     }
 );
 ```
